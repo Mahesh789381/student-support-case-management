@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment and secrets
+.env
+
+# Databases (generated at runtime)
+instance/
+*.db
+*.sqlite3
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Assessment source documents (kept locally, not part of the artefact)
+*.docx
+*.pdf
+
+# Local tool settings and generated archives
+.claude/
+*.zip
