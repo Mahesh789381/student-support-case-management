@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Manage users{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Administration</p>
+    <h1>Manage users</h1>
+    <p class="page-sub">Review accounts and adjust roles.</p>
+  </div>
+</div>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Student number</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for user in users %}
+    <tr>
+      <td>{{ user.full_name }}</td>
+      <td>{{ user.email }}</td>
+      <td><span class="status">{{ user.role }}</span></td>
+      <td>{{ user.student_number or "-" }}</td>
+      <td><a href="{{ url_for('admin.change_role', user_id=user.id) }}">Change role</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

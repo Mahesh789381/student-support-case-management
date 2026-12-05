@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Administration</p>
+    <h1>Audit log</h1>
+    <p class="page-sub">The 200 most recent recorded actions.</p>
+  </div>
+</div>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Actor</th>
+      <th>Action</th>
+      <th>Detail</th>
+      <th>IP</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in entries %}
+    <tr>
+      <td>{{ entry.timestamp.strftime('%d %b %Y %H:%M') }}</td>
+      <td>{{ entry.actor_email or "system" }}</td>
+      <td>{{ entry.action }}</td>
+      <td>{{ entry.detail }}</td>
+      <td>{{ entry.ip_address or "-" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

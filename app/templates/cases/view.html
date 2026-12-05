@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Case {{ case.reference }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Case</p>
+    <h1>{{ case.reference }}</h1>
+  </div>
+  <span class="status status-{{ case.status | lower | replace(' ', '-') }} status-lg">{{ case.status }}</span>
+</div>
+
+<div class="case-layout">
+  <div class="case-primary">
+    <div class="panel">
+      <h2 class="panel-title">Request details</h2>
+      <p class="case-text">{{ case.description }}</p>
+    </div>
+
+    {% if current_user.is_staff %}
+    <div class="panel">
+      <h2 class="panel-title">Internal staff notes</h2>
+      <p class="case-text staff-only">{{ case.staff_notes or "No notes added yet." }}</p>
+    </div>
+
+    <div class="action-row">
+      <a class="button" href="{{ url_for('cases.update_case', case_id=case.id) }}">Update case</a>
+      {% if case.status != "Closed" %}
+      <form method="post" action="{{ url_for('cases.archive_case', case_id=case.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token is defined else '' }}">
+        <button class="button button-secondary" type="submit">Close and archive</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="case-side">
+    <div class="panel">
+      <h2 class="panel-title">Details</h2>
+      <dl class="detail-list">
+        <dt>Student</dt><dd>{{ case.student_name }}</dd>
+        <dt>Course</dt><dd>{{ case.course or "Not provided" }}</dd>
+        <dt>Category</dt><dd>{{ case.category }}</dd>
+        <dt>Submitted</dt><dd>{{ case.submitted_at.strftime('%d %b %Y %H:%M') }}</dd>
+        <dt>Last updated</dt><dd>{{ case.last_updated_at.strftime('%d %b %Y %H:%M') }}</dd>
+        {% if assigned_staff %}<dt>Assigned to</dt><dd>{{ assigned_staff.full_name }}</dd>{% endif %}
+      </dl>
+    </div>
+  </aside>
+</div>
+{% endblock %}

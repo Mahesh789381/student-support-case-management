@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">My support</p>
+    <h1>My requests</h1>
+    <p class="page-sub">Submit a new request or follow the progress of your existing ones.</p>
+  </div>
+  <a class="button" href="{{ url_for('cases.new_case') }}">New request</a>
+</div>
+
+{% if cases %}
+<div class="case-grid">
+  {% for case in cases %}
+  <a class="case-card" href="{{ url_for('cases.view_case', case_id=case.id) }}">
+    <div class="case-card-top">
+      <span class="case-ref">{{ case.reference }}</span>
+      <span class="status status-{{ case.status | lower | replace(' ', '-') }}">{{ case.status }}</span>
+    </div>
+    <span class="case-category">{{ case.category }}</span>
+    <span class="case-date">Submitted {{ case.submitted_at.strftime('%d %b %Y') }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon">
+    <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+  </div>
+  <h2>No requests yet</h2>
+  <p class="muted">When you submit a support request it will appear here so you can track it.</p>
+  <a class="button" href="{{ url_for('cases.new_case') }}">Submit your first request</a>
+</div>
+{% endif %}
+{% endblock %}

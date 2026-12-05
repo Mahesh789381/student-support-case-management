@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}All cases{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Caseload</p>
+    <h1>All support cases</h1>
+    <p class="page-sub">Filter, open and manage every case in the service.</p>
+  </div>
+</div>
+
+<form method="get" class="filter-bar">
+  <label>Status
+    <select name="status" class="input">
+      <option value="">Any</option>
+      {% for s in ["New", "In Progress", "Awaiting Student", "Closed"] %}
+        <option value="{{ s }}" {{ 'selected' if request.args.get('status') == s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Category
+    <select name="category" class="input">
+      <option value="">Any</option>
+      {% for c in ["Academic", "Financial", "Wellbeing", "Disability", "Accommodation", "Other"] %}
+        <option value="{{ c }}" {{ 'selected' if request.args.get('category') == c }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="button" type="submit">Filter</button>
+</form>
+
+{% if cases %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Reference</th>
+      <th>Student</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Last updated</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for case in cases %}
+    <tr>
+      <td>{{ case.reference }}</td>
+      <td>{{ case.student_name }}</td>
+      <td>{{ case.category }}</td>
+      <td><span class="status status-{{ case.status | lower | replace(' ', '-') }}">{{ case.status }}</span></td>
+      <td>{{ case.last_updated_at.strftime('%d %b %Y') }}</td>
+      <td><a href="{{ url_for('cases.view_case', case_id=case.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No cases match the current filter.</p>
+{% endif %}
+{% endblock %}

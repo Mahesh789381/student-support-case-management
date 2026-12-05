@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Change role{% endblock %}
+{% block content %}
+<section class="form-panel">
+  <h1>Change role</h1>
+  <p>Updating the role for <strong>{{ user.full_name }}</strong> ({{ user.email }}).</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.role.label }}
+      {{ form.role(class="input") }}
+      {% for error in form.role.errors %}<span class="error">{{ error }}</span>{% endfor %}
+    </div>
+    {{ form.submit(class="button") }}
+  </form>
+  <p><a href="{{ url_for('admin.users') }}">Cancel</a></p>
+</section>
+{% endblock %}

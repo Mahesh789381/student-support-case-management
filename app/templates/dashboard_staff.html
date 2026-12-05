@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Staff dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1>Staff dashboard</h1>
+    <p class="page-sub">A snapshot of the support cases across the service.</p>
+  </div>
+  <a class="button" href="{{ url_for('cases.all_cases') }}">Manage all cases</a>
+</div>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-icon icon-indigo">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+    </div>
+    <div>
+      <span class="stat-number">{{ total }}</span>
+      <span class="stat-label">Total cases</span>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon icon-amber">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 11h-2V7h2v6z"/></svg>
+    </div>
+    <div>
+      <span class="stat-number">{{ open_cases }}</span>
+      <span class="stat-label">Open cases</span>
+    </div>
+  </div>
+  <div class="stat">
+    <div class="stat-icon icon-teal">
+      <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z"/></svg>
+    </div>
+    <div>
+      <span class="stat-number">{{ assigned }}</span>
+      <span class="stat-label">Assigned to me</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

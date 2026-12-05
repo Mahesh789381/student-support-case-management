@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}New request{% endblock %}
+{% block content %}
+<section class="form-panel">
+  <h1>New support request</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.category.label }}
+      {{ form.category(class="input") }}
+      {% for error in form.category.errors %}<span class="error">{{ error }}</span>{% endfor %}
+    </div>
+    <div class="field">
+      {{ form.description.label }}
+      {{ form.description(class="input", rows="6") }}
+      {% for error in form.description.errors %}<span class="error">{{ error }}</span>{% endfor %}
+    </div>
+    {{ form.submit(class="button") }}
+  </form>
+</section>
+{% endblock %}
